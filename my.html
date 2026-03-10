@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title></title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script defer src="script.js"></script>
+</head>
+
+<body>
+  <!-- FIXED VIDEO BACKGROUND -->
+  <video class="bg-video" autoplay muted loop playsinline>
+    <source src="ani.mp4" type="video/mp4" />
+  </video>
+
+  <!-- OPTIONAL DARK OVERLAY (readability ku) -->
+  <div class="bg-overlay"></div>
+
+  <!-- CIRCULAR NAV WHEEL -->
+  <div class="nav-wheel-container" id="navWheel">
+    <button class="nav-toggle-btn" id="navToggle" aria-label="Toggle Navigation">
+      <i class="fa-solid fa-atom"></i>
+    </button>
+    <nav class="nav-menu">
+      <a href="#home" class="nav-item" style="--i: 1" title="Home"><i
+          class="fa-solid fa-house"></i><span>Home</span></a>
+      <a href="#about" class="nav-item" style="--i: 2" title="About"><i
+          class="fa-solid fa-user"></i><span>About</span></a>
+      <a href="#skills" class="nav-item" style="--i: 3" title="Skills"><i
+          class="fa-solid fa-code"></i><span>Skills</span></a>
+      <a href="#projects" class="nav-item" style="--i: 4" title="Projects"><i
+          class="fa-solid fa-briefcase"></i><span>Projects</span></a>
+      <a href="#contact" class="nav-item" style="--i: 5" title="Contact"><i
+          class="fa-solid fa-envelope"></i><span>Contact</span></a>
+    </nav>
+  </div>
+
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="hero-text">
+      <h1>Hi, I'm <span> Rtr. NAGARAJ M</span></h1>
+      <h3>Aspiring AI Developer</h3>
+      <p>Aspiring AI Engineer & Data Scientist crafting intelligent systems with data and code.</p>
+      <br><br>
+      <a href="nn.pdf" target="_blank" class="btn resume-btn">
+        📄 View Resume
+      </a>
+    </div>
+    <img src="1.jpeg" alt="profile" class="hero-img">
+  </section>
+  <!-- ABOUT -->
+  <section id="about" class="section">
+    <h2>About Me</h2>
+    <p>
+      Dynamic fresher with a strong foundation in AI, visualization, and full stack web development, complemented by
+      proven
+      public speaking skills. Focused on pursuing a career in AI Engineer&data science and intelligent systems.
+    </p>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="section glass">
+    <h2>Skills</h2>
+    <div class="skills-grid">
+      <div>
+        LLM APIs • MERN Stack • Claude • Excel • MS Word • VS Code • Jupyter • GitHub • Linux • Version Control • Adobe
+        AE • Figma
+      </div>
+
+
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="section">
+    <h2>Projects</h2>
+    <div class="project-card glass">
+      <h3>Portfolio Website</h3>
+      <p>Modern personal portfolio using HTML, hhCSS & JS.</p>
+    </div>
+  </section>
+  <!-- CONTACT -->
+  <section id="contact" class="section glass">
+    <h2>Contact </h2>
+
+    <p>Mobile No : +91 98940 19866</p>
+    <p>Email : manivasgam15@gmail.com</p>
+    <p>City : Coimbatore, Tamil Nadu</p>
+
+  </section>
+  <!-- ================= PRELOADER ================= -->
+  <div id="preloader" class="preloader">
+    <canvas></canvas>
+    <h1>Welcome To Nagaraj Gallery </h1>
+    <button id="startBtn" class="start-btn">Get Started</button>
+  </div>
+
+  <footer>
+    <div class="footer-content">
+
+      <div class="social-container">
+
+        <a href="https://www.linkedin.com/in/rtr-nagaraj-1928b2224" target="_blank" class="social linkedin">
+          <i class="fab fa-linkedin-in"></i>
+        </a>
+
+        <a href="https://www.instagram.com/crypt_chaco_01?igsh=NWZ1M3lyYmQ1ZDZi" target="_blank"
+          class="social instagram">
+          <i class="fab fa-instagram"></i>
+        </a>
+
+        <a href="mailto:manivasgam15@gmail.com" class="social mail">
+          <i class="fas fa-envelope"></i>
+        </a>
+
+      </div>
+
+      <p>© 2026 Nagaraj. All Rights Reserved.</p>
+
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script src="assets/js/script.js"></script>
+
+  <script>
+    // Circular Navigation Wheel Logic
+    const navToggle = document.getElementById("navToggle");
+    const navWheel = document.getElementById("navWheel");
+    const navItems = document.querySelectorAll('.nav-item');
+
+    // Toggle active class on click
+    navToggle.addEventListener('click', () => {
+      navWheel.classList.toggle('active');
+    });
+
+    // Close nav wheel when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!navWheel.contains(e.target)) {
+        navWheel.classList.remove('active');
+      }
+    });
+
+    // Close nav wheel on item click smoothly
+    navItems.forEach(item => {
+      item.addEventListener('click', () => {
+        navWheel.classList.remove('active');
+      });
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+      const preloader = document.getElementById("preloader");
+      const startBtn = document.getElementById("startBtn");
+      /* Button click */
+      startBtn.addEventListener("click", function () {
+        preloader.style.transition = "opacity 0.8s ease";
+        preloader.style.opacity = "0";
+
+        setTimeout(() => {
+          preloader.style.display = "none";
+        }, 800);
+      });
+
+    });
+  </script>
+</body>
+
+</html>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  /* --- DESIGN TOKENS --- */
+  :root {
+    --neon-blue: #38bdf8;
+    --neon-blue-glow: rgba(56, 189, 248, 0.6);
+    --indigo: #6366f1;
+    --glass-bg: rgba(15, 23, 42, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --wheel-radius: 120px;
+    --transition-speed: 0.4s;
+  }
+
+  body {
+    background: #0f172a;
+    color: #fff;
+    transition: 0.3s;
+    overflow-x: hidden;
+  }
+
+  /* --- CIRCULAR NAV WHEEL --- */
+  .nav-wheel-container {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1000;
+  }
+
+  .nav-toggle-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(12px);
+    color: var(--neon-blue);
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5), inset 0 0 10px var(--neon-blue-glow);
+    transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed);
+    animation: slow-spin 10s linear infinite;
+  }
+
+  /* Pause spin on hover or when active */
+  .nav-wheel-container:hover .nav-toggle-btn,
+  .nav-wheel-container.active .nav-toggle-btn {
+    animation-play-state: paused;
+  }
+
+  @keyframes slow-spin {
+    0% {
+      transform: rotate(0deg);
+    }
+
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+  .nav-wheel-container.active .nav-toggle-btn {
+    transform: rotate(180deg) scale(0.9) !important;
+    box-shadow: 0 0 25px var(--neon-blue), inset 0 0 20px var(--neon-blue);
+    color: #fff;
+  }
+
+  .nav-menu {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    width: 0;
+    height: 0;
+    z-index: 1;
+  }
+
+  .nav-item {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    color: #94a3b8;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all cubic-bezier(0.68, -0.55, 0.265, 1.55) 0.5s;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .nav-item span {
+    position: absolute;
+    left: 60px;
+    background: var(--glass-bg);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    border: 1px solid var(--glass-border);
+    pointer-events: none;
+  }
+
+  /* Expand Arc (Quarter Circle to the Bottom-Right) */
+  .nav-wheel-container.active .nav-item {
+    opacity: 1;
+    pointer-events: all;
+    transform: translate(-50%, -50%) rotate(calc((var(--i) - 1) * 22.5deg)) translate(var(--wheel-radius)) rotate(calc((var(--i) - 1) * -22.5deg));
+    transition-delay: calc(0.05s * var(--i));
+    color: #fff;
+  }
+
+  .nav-item:hover {
+    background: var(--neon-blue);
+    color: #fff;
+    border-color: var(--neon-blue);
+    box-shadow: 0 0 15px var(--neon-blue);
+    transform: translate(-50%, -50%) rotate(calc((var(--i) - 1) * 22.5deg)) translate(calc(var(--wheel-radius) + 5px)) rotate(calc((var(--i) - 1) * -22.5deg)) scale(1.1) !important;
+  }
+
+  .nav-item:hover span {
+    opacity: 1;
+    visibility: visible;
+    left: 60px;
+  }
+
+  nav a {
+    margin: 0 10px;
+    color: #fff;
+    text-decoration: none;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    padding: 10% 5%;
+    position: relative;
+    z-index: 10;
+  }
+
+  .hero-text {
+    flex: 1;
+    max-width: 600px;
+  }
+
+  .hero img {
+    width: 25vw;
+    max-width: 320px;
+    min-width: 200px;
+    border-radius: 50%;
+    box-shadow: 0 0 40px var(--neon-blue);
+    object-fit: cover;
+  }
+
+  .hero h1 {
+    font-size: clamp(1rem, 2vw, 1rem);
+    line-height: 1.2;
+  }
+
+  .hero span {
+    color: var(--neon-blue);
+    text-shadow: 0 0 10px var(--neon-blue-glow);
+  }
+
+  .btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 25px;
+    background: #38bdf8;
+    color: #000;
+    border-radius: 30px;
+    text-decoration: none;
+  }
+
+  .section {
+    padding: 80px 10%;
+  }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+  }
+
+  .skills-grid div {
+    padding: 20px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 15px;
+  }
+
+  .project-card {
+    padding: 30px;
+    margin-top: 20px;
+  }
+
+  /* Light Mode Overrides removed as toggle button was removed, keeping dark futuristic theme */
+
+  /* ===========================
+   RESPONSIVE DESIGN
+   =========================== */
+
+  @media (max-width: 768px) {
+
+    /* NAVBAR FALLBACKS CLEANUP */
+    /* Reverting legacy `display: none` */
+
+    /* HERO SECTION */
+    .hero {
+      flex-direction: column-reverse;
+      /* TEXT first, IMAGE next */
+      text-align: center;
+      padding: 60px 5%;
+    }
+
+    .hero-text h1 {
+      font-size: 28px;
+    }
+
+    .hero-text h3 {
+      font-size: 18px;
+    }
+
+    .hero-text p {
+      font-size: 14px;
+    }
+
+    .hero-img {
+      width: 180px;
+      margin-bottom: 30px;
+    }
+
+    /* SECTIONS */
+    .section {
+      padding: 60px 5%;
+      text-align: center;
+    }
+
+    /* SKILLS */
+    .skills-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* PROJECT CARD */
+    .project-card {
+      padding: 20px;
+    }
+
+    /* FOOTER */
+    footer {
+      font-size: 14px;
+    }
+  }
+
+  /* EXTRA SMALL DEVICES */
+  @media (max-width: 480px) {
+
+    .hero-text h1 {
+      font-size: 20px;
+    }
+
+    .btn {
+      padding: 8px 20px;
+      font-size: 14px;
+    }
+
+    nav a {
+      font-size: 14px;
+      margin: 5px;
+    }
+  }
+
+  /* Menu icon legacy cleanup */
+  .menu-icon {
+    display: none;
+  }
+
+  /* ===== PROJECT ANIMATION ===== */
+
+  .project-card {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 0.6s ease;
+  }
+
+  .project-card.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ===== PRELOADER BASE ===== */
+  #preloader {
+    position: fixed;
+    inset: 0;
+    background: rgb(0, 0, 0);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    overflow: hidden;
+
+  }
+
+  /* FIXED VIDEO BACKGROUND */
+  .bg-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: -7;
+  }
+
+  /* OVERLAY for readability */
+  .bg-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(55, 48, 48, 0.55);
+    z-index: -1;
+  }
+
+  body {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ===== FOOTER SOCIAL ICONS ===== */
+
+  footer {
+    text-align: center;
+  }
+
+  .footer-content p {
+    margin-top: 20px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    opacity: 0.7;
+  }
+
+  /* ===== AESTHETIC SOCIAL ICONS ===== */
+
+  .social-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 20px;
+  }
+
+  .social {
+    position: relative;
+    margin-top: 20px;
+    width: 45px;
+    height: 45px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    text-decoration: none;
+    color: rgb(255, 255, 255);
+    backdrop-filter: blur(15px);
+    background: rgb(7, 31, 97);
+    border: 1px solid rgba(5, 11, 91, 0);
+    transition: 0.4s ease;
+    overflow: hidden;
+  }
+
+  /* Floating animation */
+  .social:hover {
+    transform: translateY(-8px) scale(1.1);
+  }
+
+  /* LinkedIn */
+  .social.linkedin::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #0A66C2, #00C6FF);
+    opacity: 0;
+    transition: 0.4s ease;
+    z-index: -1;
+  }
+
+  .social.linkedin:hover::before {
+    opacity: 1;
+  }
+
+  /* Instagram */
+  .social.instagram::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #F58529, #DD2A7B, #8134AF);
+    opacity: 0;
+    transition: 0.4s ease;
+    z-index: -1;
+  }
+
+  .social.instagram:hover::before {
+    opacity: 1;
+  }
+
+  /* Mail */
+  .social.mail::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #EA4335, #FF6A00);
+    opacity: 0;
+    transition: 0.4s ease;
+    z-index: -1;
+  }
+
+  .social.mail:hover::before {
+    opacity: 1;
+  }
+
+  /* Glow effect */
+  .social:hover {
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.3);
+  }
+
+  /* ===== RESUME BUTTON ===== */
+
+  .resume-btn {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #38bdf8, #6366f1);
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.4s ease;
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.5);
+  }
+
+  .resume-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 0 30px rgba(56, 189, 248, 0.8);
+  }
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100vh;
+  }
+
+  .preloader h1 {
+    white-space: nowrap;
+    font-size: 20px;
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-shadow: 0 0 10px #38bdf8, 0 0 20px #38bdf8, 0 0 30px #38bdf8;
+  }
+
+  @media (max-width: 1460px) {
+    .preloader h1 {
+      font-size: 3rem;
+    }
+  }
+
+  @media (max-width: 850px) {
+    .preloader h1 {
+      font-size: 1rem;
+    }
+  }
+
+  @media (max-width: 650px) {
+    .preloader h1 {
+      font-size: 1rem;
+    }
+  }
+
+  .start-btn {
+    position: absolute;
+    top: 70%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 12px 28px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #38bdf8, #6366f1);
+    color: white;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: 0.4s ease;
+  }
+
+  .start-btn:hover {
+    transform: translate(-50%, -50%) translateY(-5px) scale(1.05);
+    box-shadow: 0 0 20px #1cffec, 0 0 40px #38bdf8, 0 0 60px #cf38f8;
+  }
+</style>
